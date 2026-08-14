@@ -1,0 +1,377 @@
+/* ==========================================================================
+   TESLA / APPLE USLUBIDAGI PREMIUM DIZAYN (V2.0 - ULTRA DYNAMIC)
+   ========================================================================== */
+
+:root {
+  --black: #171a20;
+  --white: #ffffff;
+  --gray-light: #f4f4f4;
+  --gray-mid: #d9d9d9;
+  --gray-text: #5c5e62;
+  --accent: #e82127;
+  --radius: 16px;
+  --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--black);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   ANIMATSIA - Kartalarning silliq ko'tarilishi
+   ========================================================================== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   1-NAV — Kategoriyalar
+   ========================================================================== */
+
+nav:first-of-type {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 40px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+nav:first-of-type::-webkit-scrollbar {
+  display: none;
+}
+
+.cat {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 12px;
+  opacity: 0.45;
+  transition: var(--transition);
+  position: relative;
+}
+
+/* Tugmani bosish hissi */
+.cat:active {
+  transform: scale(0.92);
+}
+
+.cat:hover {
+  opacity: 0.8;
+  background: var(--gray-light);
+}
+
+.cat img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.8);
+  transition: var(--transition);
+}
+
+.cat:hover img {
+  filter: grayscale(0) opacity(1);
+  transform: scale(1.1);
+}
+
+.cat p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gray-text);
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.cat:hover p {
+  color: var(--black);
+}
+
+/* >>>>> FAOL KATEGORIYA USLUBI (APPLE PILL STYLE) <<<<< */
+.cat.active {
+  opacity: 1;
+  background: var(--black);
+}
+
+.cat.active p {
+  color: var(--white);
+}
+
+.cat.active img {
+  filter: grayscale(0) brightness(10); /* Rasmni oq qilish */
+  transform: scale(1.1);
+}
+
+.cat.active:hover {
+  background: #2a2d35;
+}
+
+/* ==========================================================================
+   2-NAV — Best / Sale tugmalari
+   ========================================================================== */
+
+nav:nth-of-type(2) {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  padding: 32px 20px 12px;
+}
+
+.best, .sale {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 11px 26px;
+  border-radius: 999px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bosish animatsiyasi */
+.best:active, .sale:active {
+  transform: scale(0.95) !important;
+}
+
+.best {
+  background: var(--black);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.best:hover {
+  background: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Best faol holati */
+.best.active {
+  background: var(--white);
+  color: var(--black);
+  border: 1.5px solid var(--black);
+}
+
+.sale {
+  background: var(--white);
+  color: var(--accent);
+  border: 1.5px solid var(--gray-mid);
+}
+
+.sale:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(232, 33, 39, 0.15);
+}
+
+/* Sale faol holati */
+.sale.active {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(232, 33, 39, 0.3);
+}
+
+/* ==========================================================================
+   MAHSULOTLAR GRID
+   ========================================================================== */
+
+.wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+  padding: 36px 40px 100px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   KARTA — MUKAMMAL PRODUCT CARD
+   ========================================================================== */
+
+.card {
+  position: relative;
+  background: var(--gray-light);
+  border-radius: var(--radius);
+  padding: 32px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid transparent;
+  /* Animatsiya chaqirish */
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.12);
+  border-color: var(--gray-mid);
+  background: var(--white);
+}
+
+/* >>>>> RASMGA 3D SUZISH EFFEKTI <<<<< */
+.card img {
+  width: 100%;
+  max-width: 240px;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.0)); /* Dastlab soyasiz */
+}
+
+.card:hover img {
+  transform: scale(1.08) translateY(-10px);
+  filter: drop-shadow(0 25px 35px rgba(0,0,0,0.15)); /* Suzayotganda soyasi paydo bo'ladi */
+}
+
+/* ==========================================================================
+   BADGE & TEXT
+   ========================================================================== */
+
+.card button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  border: none;
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Inline style larni bekor qilish uchun !important ishlatildi */
+.badge-best { background: rgba(0, 0, 0, 0.85) !important; }
+.badge-sale { background: rgba(232, 33, 39, 0.9) !important; }
+
+.card button + button {
+  top: 46px;
+}
+
+.car-name {
+  margin: 0 0 4px 0 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--black) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.car-price {
+  margin: 0 0 14px 0 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--gray-text) !important;
+}
+
+/* ==========================================================================
+   RANG TANLASH (Dynamic Swatches)
+   ========================================================================== */
+
+.colors {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.colors span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  border: 2.5px solid var(--white);
+  outline: 1.5px solid var(--gray-mid);
+  transition: var(--transition);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.colors span:hover {
+  transform: scale(1.3);
+  outline-color: var(--black);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  nav:first-of-type {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .wrap {
+    grid-template-columns: repeat(2, 1fr); /* Mobilarda aniq 2 ta qator */
+    gap: 14px;
+    padding: 20px 16px 60px;
+  }
+
+  .card {
+    padding: 20px 14px 16px;
+  }
+
+  .card img {
+    height: 110px;
+    max-width: 100%;
+  }
+  
+  .car-name { font-size: 13px !important; }
+  .car-price { font-size: 12px !important; }
+}
+
+/* Animatsiyalarni o'chirish (Foydalanuvchi so'ragan bo'lsa) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
